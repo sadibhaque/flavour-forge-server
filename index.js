@@ -135,6 +135,12 @@ async function run() {
         const result = await client.db('flavourForge').collection('wishlist').find(query).toArray();
         res.send(result);
     })
+    app.get('/check-wishlist/:id', async (req, res) => {
+        const id = req.params.id;
+        const query = { recipeId : id };
+        const result = await client.db('flavourForge').collection('wishlist').find(query).toArray();
+        res.send(result);
+    })
 
     app.delete('/all-wishlist/:id', async (req, res) => {
         const id = req.params.id;
