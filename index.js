@@ -33,25 +33,31 @@ async function run() {
         const recipe = req.body;
         const result = await client.db('flavourForge').collection('recipes').insertOne(recipe);
         res.send(result);
-    })
+    });
     
     app.get('/all-recipes', async (req, res) => {
         const cursor = client.db('flavourForge').collection('recipes');
         const result = await cursor.find().sort({ likes: -1 }).toArray();
         res.send(result);
-    })
+    });
+
+    
     app.get('/all-recipes/:id', async (req, res) => {
         const id = req.params.id;
         const query = { _id: new ObjectId(id) };
         const result = await client.db('flavourForge').collection('recipes').findOne(query);
         res.send(result);
-    })
+    });
+
+
     app.delete('/all-recipes/:id', async (req, res) => {
         const id = req.params.id;
         const query = { _id: new ObjectId(id) };
         const result = await client.db('flavourForge').collection('recipes').deleteOne(query);
         res.send(result);
-    })
+    });
+
+
     app.get('/my-recipes', async (req, res) => {
         const userId = req.query.user_id;
         if (!userId) {
@@ -61,6 +67,8 @@ async function run() {
         const result = await client.db('flavourForge').collection('recipes').find(query).toArray();
         res.send(result);
     })
+
+
     app.delete('/my-recipes/:id', async (req, res) => {
         const id = req.params.id;
         const query = { _id: new ObjectId(id) };
@@ -73,9 +81,11 @@ async function run() {
         const id = req.params.id;
         const updatedRecipe = req.body;
         const query = { _id: new ObjectId(id) };
+
         const updateDoc = {
             $set: updatedRecipe,
         };
+
         const result = await client.db('flavourForge').collection('recipes').updateOne(query, updateDoc);
         res.send(result);
     });
