@@ -102,6 +102,37 @@ async function run() {
         res.send(top);
     });
 
+    // wishlist 
+
+
+    app.post('/add-to-wishlist', async (req, res) => {
+        const recipe = req.body;
+        const result = await client.db('flavourForge').collection('wishlist').insertOne(recipe);
+
+        res.send(result);
+    })
+
+    app.get('/all-wishlist', async (req, res) => {
+        const cursor = client.db('flavourForge').collection('wishlist');
+        const result = await cursor.find().sort({ likes: -1 }).toArray();
+        res.send(result);
+    })
+
+
+    app.get('/all-wishlist/:id', async (req, res) => {
+        const id = req.params.id;
+        const query = { user : id };
+        const result = await client.db('flavourForge').collection('wishlist').find(query).toArray();
+        res.send(result);
+    })
+
+    app.delete('/all-wishlist/:id', async (req, res) => {
+        const id = req.params.id;
+        const query = { _id: new ObjectId(id) };
+        const result = await client.db('flavourForge').collection('wishlist').deleteOne(query);
+        res.send(result);
+    });
+
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
